@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Chat Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glass-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <h3>Pro_Gamer_99</h3>
+                <p>Level 42 | Online</p>
+            </div>
+            <nav class="contact-list">
+                <h4>Contacts</h4>
+                <div class="user_list"></div>
+            </nav>
+        </aside>
+
+        <main class="chat-area">
+            <header class="chat-header">
+                <h2># Global_Squad_Chat</h2>
+            </header>
+            <div class="messages">
+                <div class="msg received"><b>Alex:</b> Mission kab start karna hai?</div>
+                <div class="msg sent"><b>You:</b> Just 5 mins, bro! Ready ho jao.</div>
+                <div class="msg received"><b>Shadow:</b> Let's go! 🚀</div>
+            </div>
+            <div class="input-area">
+                <input type="text" placeholder="Type your message here...">
+                <button>SEND</button>
+            </div>
+        </main>
+    </div>
+    <div class="count-btn">
+        <button onclick="alex()">Alex</button>
+        <button onclick="shadow()">shadow</button>
+        <button onclick="pixel()">Pixels Me</button>
+    </div>
+
+
+
+    <script>
+        // Har user ke liye alag count maintain karne ke liye object
+// 1. Data ko ek array of objects mein rakhte hain taaki sorting aasan ho
+let users = [
+    { name: 'Alex', count: 0 },
+    { name: 'Shadow', count: 0 },
+    { name: 'Pixel', count: 0 }
+];
+
+// 2. Initial list render karne ka function
+function renderLeaderboard() {
+    let user_data = '';
+    
+    // Sabse pehle users ko count ke hisaab se sort karo (Descending order)
+    users.sort((a, b) => b.count - a.count);
+
+    users.forEach((user) => {
+        // Agar count 0 se zyada hai toh badge dikhao, nahi toh khali rakho
+        let badgeHTML = user.count > 0 
+            ? `<span class="notification">${user.count}</span><span class="notification-dot"></span>` 
+            : '';
+
+        user_data += `
+            <div class="contact" onclick="handleUserClick('${user.name}')">
+                ${user.name}
+                ${badgeHTML}
+            </div>`;
+    });
+
+    document.querySelector('.user_list').innerHTML = user_data;
+}
+
+// 3. Click handle karne wala common function
+function handleUserClick(userName) {
+    // Sahi user ka count badhao
+    let userObj = users.find(u => u.name === userName);
+    if (userObj) {
+        userObj.count++;
+    }
+
+    // List ko re-render karo taaki sorting apply ho jaye
+    renderLeaderboard();
+}
+
+// Purane functions ko map kar dete hain logic ke saath
+function alex() { handleUserClick('Alex'); }
+function shadow() { handleUserClick('Shadow'); }
+function pixel() { handleUserClick('Pixel'); }
+
+// Pehli baar list dikhane ke liye call karein
+renderLeaderboard();
+    </script>
+</body>
+
+</html>
