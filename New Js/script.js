@@ -1,26 +1,31 @@
-let games = ["GTA V", "Minecraft", "Forza"];
+let numbers = [12, 7, 25, 8, 30, 11, 4];
 
-// 1. Array ke END mein "Cyberpunk" add karo
-games.push("Cyberpunk");
+// 1. for loop se array ke saare numbers print karo
+for( let i = 0 ; i <numbers.length; i++ ){
+    console.log(numbers[i] );
+};
 
-// 2. Array ke START mein "RoadCraft" add karo
-games.unshift("RoadCraft");
+// 2. Sirf EVEN numbers print karo
+for( let i = 0 ; i <numbers.length; i++ ){
+    if(numbers[i]%2 === 0){
+        console.log(numbers[i]);
+    }
+};
 
+// 3. Saare numbers ka SUM calculate karo
+let sum = 0;
+for( let i = 0 ; i <numbers.length; i++ ){
+    sum = sum + numbers[i];
+};
 
-// 3. Last game remove karo aur removed game
-//    `removedLast` variable mein store karo
-let removedLast = games.pop();
-// 4. First game remove karo aur removed game
-//    `removedFirst` variable mein store karo
-let removedFirst = games.shift();
+// Final sum print karo
+console.log(sum);
 
-// 5. Ye teen cheezein print karo:
-
-// Final games array
-console.log(games);
-
-// Removed first game
-console.log(removedFirst);
-
-// Removed last game
-console.log(removedLast);
+// largest number 
+let largest= 0;
+for( let i = 0 ; i <numbers.length; i++ ){
+    if (numbers[i]>largest){
+        largest = numbers[i];
+    };
+};
+console.log(largest);
