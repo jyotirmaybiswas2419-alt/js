@@ -1,52 +1,27 @@
-let scores = [45, 82, 67, 91, 38, 76, 55];
+let games = [
+    "Minecraft",
+    "GTA V",
+    "Forza",
+    "RoadCraft",
+    "Cyberpunk"
+];
 
-// for...of use karke:
-// 1. Saare scores ka sum calculate karo
-let total = 0;
-for(let score of scores){
-    total+= score;
-}
-
-
-// 2. Average calculate karo
-let average = total/scores.length;
+// 1. Check karo "Forza" array mein hai ya nahi
+// includes() use karo
 
 
-// 3. Largest score find karo
-// Math.max() allowed nahi hai
-let largest=scores[0];
-for(let score of scores){
-    if(score>largest){
-        largest = score;
-    }
-}
+// 2. "RoadCraft" ka index find karo
+// indexOf() use karo
 
-// 4. Smallest score find karo
-// Math.min() allowed nahi hai
-let Smallest=scores[0];
-for(let score of scores){
-    if(score<Smallest){
-        Smallest = score;
-    }
-}
 
-// 5. Count karo kitne students PASS hain
-// Score >= 40 = Pass
-let passCount = 0;
-for(let score of scores){
-    if(score>=40){
-        passCount++;
-    }
-}
+// 3. "Valorant" ka index find karo
+// Observe karo kya result aata hai
 
-// Print:
-// Total: ...
-console.log(total);
-// Average: ...
-console.log(average);
-// Highest: ...
-console.log(largest);
-// Lowest: ...
-console.log(Smallest);
-// Passed Students: ...
-console.log(passCount);
+
+// 4. slice() use karke:
+// ["GTA V", "Forza", "RoadCraft"]
+// naya array banao
+
+
+// 5. Original games array print karo
+// Check karo slice() ne original array change kiya ya nahi
