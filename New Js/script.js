@@ -1,31 +1,52 @@
-let numbers = [12, 7, 25, 8, 30, 11, 4];
+let scores = [45, 82, 67, 91, 38, 76, 55];
 
-// 1. for loop se array ke saare numbers print karo
-for( let i = 0 ; i <numbers.length; i++ ){
-    console.log(numbers[i] );
-};
+// for...of use karke:
+// 1. Saare scores ka sum calculate karo
+let total = 0;
+for(let score of scores){
+    total+= score;
+}
 
-// 2. Sirf EVEN numbers print karo
-for( let i = 0 ; i <numbers.length; i++ ){
-    if(numbers[i]%2 === 0){
-        console.log(numbers[i]);
+
+// 2. Average calculate karo
+let average = total/scores.length;
+
+
+// 3. Largest score find karo
+// Math.max() allowed nahi hai
+let largest=scores[0];
+for(let score of scores){
+    if(score>largest){
+        largest = score;
     }
-};
+}
 
-// 3. Saare numbers ka SUM calculate karo
-let sum = 0;
-for( let i = 0 ; i <numbers.length; i++ ){
-    sum = sum + numbers[i];
-};
+// 4. Smallest score find karo
+// Math.min() allowed nahi hai
+let Smallest=scores[0];
+for(let score of scores){
+    if(score<Smallest){
+        Smallest = score;
+    }
+}
 
-// Final sum print karo
-console.log(sum);
+// 5. Count karo kitne students PASS hain
+// Score >= 40 = Pass
+let passCount = 0;
+for(let score of scores){
+    if(score>=40){
+        passCount++;
+    }
+}
 
-// largest number 
-let largest= 0;
-for( let i = 0 ; i <numbers.length; i++ ){
-    if (numbers[i]>largest){
-        largest = numbers[i];
-    };
-};
+// Print:
+// Total: ...
+console.log(total);
+// Average: ...
+console.log(average);
+// Highest: ...
 console.log(largest);
+// Lowest: ...
+console.log(Smallest);
+// Passed Students: ...
+console.log(passCount);
