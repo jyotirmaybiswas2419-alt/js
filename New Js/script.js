@@ -1,44 +1,36 @@
-let numbers = [2, 5, 10, 20, 50];
+let numbers = [5, 12, 8, 20, 3, 17, 30, 6];
 
-// 1. map() use karke har number ko DOUBLE karo
-// Expected:
-// [4, 10, 20, 40, 100]
+// 1. Sirf EVEN numbers ka new array banao
+let evenNumbers =numbers.filter((number)=> number % 2 === 0);
 
-let doubled = numbers.map((double)=> double *2);
+// print evenNumbers
 
+console.log(evenNumbers);
+// 2. Sirf 10 se ZYADA numbers ka new array banao
+let greaterThanTen =numbers.filter((number)=> number > 10);
 
-// doubled print karo
-console.log(doubled);
-
-
-// 2. Har number ka SQUARE naya array mein banao
-// Expected:
-// [4, 25, 100, 400, 2500]
-
-let squared = numbers.map((square)=>square*square);
-
-// squared print karo
-console.log(squared);
+// print greaterThanTen
+console.log(greaterThanTen);
 
 
-// 3. Har number mein 10 add karo
-// Expected:
-// [12, 15, 20, 30, 60]
+// 3. Sirf 10 se KAM numbers ka new array banao
+let lessThanTen =numbers.filter((number)=> number < 10);
 
-let plusTen = numbers.map((plus)=>plus+10);;
-
-
-// plusTen print karo
-console.log(plusTen);
+// print lessThanTen
+console.log(lessThanTen);
 
 
-// 4. Original numbers array print karo
-// Check karo map() ne original array change kiya ya nahi
+// 4. Original numbers print karo
+// Verify karo filter() original array change karta hai ya nahi
+
 console.log(numbers);
 
 
-// upperCase karna he 
-let names = ["jyotirmay", "aman", "rohit"];
 
-let upperCase = names.map((name)=> name.toUpperCase());
-console.log(upperCase);
+
+// length 4 se jada ho
+let names = ["Jyotirmay", "Aman", "Rohit", "Raj", "Alexander"];
+
+let longerThanFour = names.filter((alphabet)=> alphabet.length > 4);
+
+console.log(longerThanFour);
