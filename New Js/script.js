@@ -1,27 +1,20 @@
-let numbers = [10, 20, 30, 40, 50];
-
-// 1. reduce() se saare numbers ka SUM nikalo
-
-let total = numbers.reduce((acc ,num)=> acc+num,0);
+let prices = [100, 250, 80, 500, 120, 50, 300];
 
 
-// print total
+let total=prices
+// Step 1:
+// Sirf prices >= 100 select karo
+// filter()
+    .filter((number)=> number>=100)
+    // Step 2:
+    // Har selected price par 20% discount lagao
+    // map()
+    .map((number)=>number - (number*20 /100) )
+    // Step 3:
+    // Discount ke baad sabka TOTAL nikalo
+    // reduce()
+    .reduce((acc, num)=> acc + num,0)
+;
+
+// Final total print karo
 console.log(total);
-
-// 2. reduce() se saare numbers ka PRODUCT nikalo
-// Expected:
-// 10 * 20 * 30 * 40 * 50
-
-let product =numbers.reduce((acc ,num)=> acc * num  ,1);
-
-
-// print product
-console.log(product);
-
-// bonus
-let cart = [250, 100, 500, 150];
-
-
-let cartTotal = cart.reduce((acc, num)=> acc+=num,0);
-
-console.log(cartTotal);
