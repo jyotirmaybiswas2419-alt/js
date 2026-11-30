@@ -1,36 +1,27 @@
-let numbers = [5, 12, 8, 20, 3, 17, 30, 6];
+let numbers = [10, 20, 30, 40, 50];
 
-// Step 1:
-// Sirf EVEN numbers filter karo
+// 1. reduce() se saare numbers ka SUM nikalo
 
-let evenNumbers =numbers.filter((number)=> number % 2 === 0);
-
-
-// Step 2:
-// evenNumbers ke har number ko DOUBLE karo
-
-let doubledEvenNumbers = evenNumbers.map((number)=> number*2 )
+let total = numbers.reduce((acc ,num)=> acc+num,0);
 
 
-// Print result
+// print total
+console.log(total);
+
+// 2. reduce() se saare numbers ka PRODUCT nikalo
 // Expected:
-// [24, 16, 40, 60, 12]
-console.log(doubledEvenNumbers);
+// 10 * 20 * 30 * 40 * 50
+
+let product =numbers.reduce((acc ,num)=> acc * num  ,1);
 
 
-// method chaing 
-let result = numbers
-    .filter((number)=> number % 2 === 0)
-    .map((number)=> number*2);
+// print product
+console.log(product);
 
-console.log(result);
+// bonus
+let cart = [250, 100, 500, 150];
 
 
-// Bonus
+let cartTotal = cart.reduce((acc, num)=> acc+=num,0);
 
-let prices = [100, 250, 80, 500, 120, 50];
-
-let discounted = prices
-    .filter((price)=> price > 100)
-    .map((price)=> price - (price * 10 / 100));
-console.log(discounted);
+console.log(cartTotal);
