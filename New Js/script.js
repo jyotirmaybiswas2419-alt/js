@@ -1,33 +1,39 @@
-let user = {
-    firstName: "Jyotirmay",
-    lastName: "Biswas",
-    age: 20,
-    
-    // 1. Method banao getFullName()
-    // return: "Jyotirmay Biswas"
-    getFullName:function(){
-        return this.firstName + " "+ this.lastName;
-    },
-
-    // 2. Method banao isAdult()
-    // age >= 18 ho to true
-    // warna false
-    isAdult() {
-        return this.age >= 18;
-    },
-
-    introduce(){
-        return `Hi, my name is ${this.firstName} ${this.lastName} and I am ${this.age} years old.`;
-
-    }
-    
+let player = {
+    username: "GandaGhora",
+    level: 25,
+    health: 100,
+    weapon: "Sword"
 };
 
+// 1. Dot notation se username print karo
+console.log(player.username);
 
-// Expected:
-console.log(user.getFullName());
-// "Jyotirmay Biswas"
+// 2. Bracket notation se weapon print karo
+let Sword = "weapon";
+console.log(player[Sword]);
 
-console.log(user.isAdult());
-// true
-console.log(user.introduce());
+
+// 3. Is variable ko use karke health print karo
+let key = "health";
+console.log(player[key]);
+
+
+// IMPORTANT:
+// player.health directly use nahi karna.
+// `key` variable use karna hai.
+
+
+// 4. Is variable ke through level ko 30 karo
+let property = "level";
+player[property]=30;
+
+// Complete player print karo
+
+// bonus
+let propertyName = "coins";
+let value = 500;
+
+player[propertyName] = value;
+
+
+console.log(player);
