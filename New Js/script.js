@@ -1,36 +1,36 @@
 let numbers = [5, 12, 8, 20, 3, 17, 30, 6];
 
-// 1. Sirf EVEN numbers ka new array banao
+// Step 1:
+// Sirf EVEN numbers filter karo
+
 let evenNumbers =numbers.filter((number)=> number % 2 === 0);
 
-// print evenNumbers
 
-console.log(evenNumbers);
-// 2. Sirf 10 se ZYADA numbers ka new array banao
-let greaterThanTen =numbers.filter((number)=> number > 10);
+// Step 2:
+// evenNumbers ke har number ko DOUBLE karo
 
-// print greaterThanTen
-console.log(greaterThanTen);
+let doubledEvenNumbers = evenNumbers.map((number)=> number*2 )
 
 
-// 3. Sirf 10 se KAM numbers ka new array banao
-let lessThanTen =numbers.filter((number)=> number < 10);
-
-// print lessThanTen
-console.log(lessThanTen);
-
-
-// 4. Original numbers print karo
-// Verify karo filter() original array change karta hai ya nahi
-
-console.log(numbers);
+// Print result
+// Expected:
+// [24, 16, 40, 60, 12]
+console.log(doubledEvenNumbers);
 
 
+// method chaing 
+let result = numbers
+    .filter((number)=> number % 2 === 0)
+    .map((number)=> number*2);
+
+console.log(result);
 
 
-// length 4 se jada ho
-let names = ["Jyotirmay", "Aman", "Rohit", "Raj", "Alexander"];
+// Bonus
 
-let longerThanFour = names.filter((alphabet)=> alphabet.length > 4);
+let prices = [100, 250, 80, 500, 120, 50];
 
-console.log(longerThanFour);
+let discounted = prices
+    .filter((price)=> price > 100)
+    .map((price)=> price - (price * 10 / 100));
+console.log(discounted);
