@@ -1,29 +1,44 @@
-let prices = [100, 250, 80, 500, 120];
+let numbers = [2, 5, 10, 20, 50];
 
-// 1. forEach() se saari prices print karo
+// 1. map() use karke har number ko DOUBLE karo
+// Expected:
+// [4, 10, 20, 40, 100]
 
-prices.forEach((price) => { console.log(`${price}`) });
-// 2. Har price ke saath index print karo
-// Expected format:
-// 0: ₹100
-// 1: ₹250
-// ...
-prices.forEach((price, index) => { console.log(`${index}: ${price}`) });
+let doubled = numbers.map((double)=> double *2);
 
 
-// 3. forEach() use karke saari prices ka total nikalo
-let total = 0;
-prices.forEach((price) => { 
-    total= total + price 
-});
+// doubled print karo
+console.log(doubled);
 
 
-// Total print karo
-console.log(total);
+// 2. Har number ka SQUARE naya array mein banao
+// Expected:
+// [4, 25, 100, 400, 2500]
 
-// 4. Count karo kitni prices 100 se zyada hain
-let expensiveCount = 0;
-prices.forEach((price) => { if (price > 100) expensiveCount++; });
+let squared = numbers.map((square)=>square*square);
 
-// Expensive count print 
-console.log(expensiveCount);
+// squared print karo
+console.log(squared);
+
+
+// 3. Har number mein 10 add karo
+// Expected:
+// [12, 15, 20, 30, 60]
+
+let plusTen = numbers.map((plus)=>plus+10);;
+
+
+// plusTen print karo
+console.log(plusTen);
+
+
+// 4. Original numbers array print karo
+// Check karo map() ne original array change kiya ya nahi
+console.log(numbers);
+
+
+// upperCase karna he 
+let names = ["jyotirmay", "aman", "rohit"];
+
+let upperCase = names.map((name)=> name.toUpperCase());
+console.log(upperCase);
