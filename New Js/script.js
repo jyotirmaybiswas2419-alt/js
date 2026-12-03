@@ -1,41 +1,40 @@
 
-const inventory = {
-    sword: 1500,
-    shield: 800,
-    potion: 150,
-    armor: 2500,
-    bow: 1200
+const colors = ["Red", "Green", "Blue"];
+
+// 1. Array destructuring se teen variables banao:
+// firstColor, secondColor, thirdColor
+const [firstColor, secondColor, thirdColor] = colors;
+// 2. Teeno variables print karo
+console.log(firstColor, secondColor, thirdColor);
+
+const player = {
+    username: "GandaGhora",
+    level: 25,
+    health: 100,
+    coins: 500
 };
 
-// 1. Saare item names ka array banao
-// Object.keys()
-console.log(Object.keys(inventory));
+// 3. Object destructuring se username aur level extract karo
+const{username,level}=player;
+// 4. Username aur level print karo
+console.log(username,level);
 
-// 2. Saari prices ka array banao
-// Object.values()
-console.log(Object.values(inventory));
+const games = {
+    Minecraft: 2000,
+    GTA: 1500,
+    Forza: 3500
+};
 
+// 5. Object.entries() + forEach() + destructuring
+// Expected:
+// Minecraft: ₹2000
+// GTA: ₹1500
+// Forza: ₹3500
 
-// 3. Inventory ki total value nikalo
-// Object.values() + reduce()
-let values= Object.values(inventory);
-let totalValue = values.reduce((acc,num)=> acc+num);
-
-console.log(totalValue);
-
-
-// 4. Sirf 1000 se zyada prices ka array banao
-// Object.values() + filter()
-let greaterThen1000 =  Object.values(inventory).filter(value => value > 1000 );
-console.log(greaterThen1000);
-
-// 5. Saare item names uppercase mein convert karo
-// Object.keys() + map()
-
-let names = Object.keys(inventory).map((name => name.toUpperCase()));
-console.log(names);
-
-// bonus
-Object.entries(inventory).forEach((item) => {
-    console.log(item);
+let something = Object.entries(games).forEach(([gameName, gamePrice]) => {
+    console.log(`${gameName}: ₹${gamePrice}`);
 });
+//bonus  
+const numbers = [10, 20, 30, 40];
+const [first,second,third,fourth] = numbers;
+console.log(second,third);
