@@ -1,45 +1,43 @@
 
-const frontend = ["HTML", "CSS", "JavaScript"];
-const backend = ["Node.js", "Express", "MongoDB"];
+const numbers = [10, 20, 30, 40, 50, 60];
 
-// 1. Spread operator se dono arrays merge karo
-// Variable: fullStack
-const fullStack = [...frontend, ...backend]
-console.log(fullStack);
-// 2. fullStack ki copy banao aur usmein "TypeScript" add karo
-// Original fullStack change nahi hona chahiye
-const copyFullstack = [...frontend,"TypeScript", ...backend]
-console.log(copyFullstack);
+// 1. Destructuring + rest use karo
+// first = 10
+// second = 20
+// remaining = [30, 40, 50, 60]
+
+const[first,second,...remaining]=numbers;
+
 
 const player = {
     username: "GandaGhora",
-    level: 25,
-    health: 100
+    level: 30,
+    health: 100,
+    coins: 500
 };
 
-// 3. Spread operator se new player object banao
-// level: 30
-// coins: 500
-// Baaki properties same honi chahiye
-const newPlayer = {
-    ...player,
-    level: 30,
-    health: 500
-}
+// 2. username alag extract karo
+// Baaki properties "stats" object mein collect karo
+const{username, ...stats} = player;
 
-// 4. Original aur updated player print karo
-console.log(player);
-console.log(newPlayer);
+// 3. sum() function banao jo kisi bhi number of
+// arguments accept kare aur unka total return kare.
+// Rest parameter + reduce() use karo.
+function sum(...number){
+    return number.reduce((acc,num)=>acc+num,0)
+};
+
+console.log(sum(10, 20));         // 30
+console.log(sum(10, 20, 30, 40)); // 100
+console.log(sum(5, 10, 15));      // 30
+console.log(sum());               // 0
+
 
 // bonus
-const user = {
-    name: "Jyotirmay",
-    age: 20
-};
+function calculateCart(discount, ...prices) {
+    let total = prices.reduce((acc, num) => acc + num, 0);
 
-const updatedUser = {
-    age: 25,
-    ...user
-};
+    return total - (total * discount / 100);
+}
 
-console.log(updatedUser.age);
+console.log(calculateCart(10, 100, 200, 300));
