@@ -1,40 +1,45 @@
 
-const colors = ["Red", "Green", "Blue"];
+const frontend = ["HTML", "CSS", "JavaScript"];
+const backend = ["Node.js", "Express", "MongoDB"];
 
-// 1. Array destructuring se teen variables banao:
-// firstColor, secondColor, thirdColor
-const [firstColor, secondColor, thirdColor] = colors;
-// 2. Teeno variables print karo
-console.log(firstColor, secondColor, thirdColor);
+// 1. Spread operator se dono arrays merge karo
+// Variable: fullStack
+const fullStack = [...frontend, ...backend]
+console.log(fullStack);
+// 2. fullStack ki copy banao aur usmein "TypeScript" add karo
+// Original fullStack change nahi hona chahiye
+const copyFullstack = [...frontend,"TypeScript", ...backend]
+console.log(copyFullstack);
 
 const player = {
     username: "GandaGhora",
     level: 25,
-    health: 100,
-    coins: 500
+    health: 100
 };
 
-// 3. Object destructuring se username aur level extract karo
-const{username,level}=player;
-// 4. Username aur level print karo
-console.log(username,level);
+// 3. Spread operator se new player object banao
+// level: 30
+// coins: 500
+// Baaki properties same honi chahiye
+const newPlayer = {
+    ...player,
+    level: 30,
+    health: 500
+}
 
-const games = {
-    Minecraft: 2000,
-    GTA: 1500,
-    Forza: 3500
+// 4. Original aur updated player print karo
+console.log(player);
+console.log(newPlayer);
+
+// bonus
+const user = {
+    name: "Jyotirmay",
+    age: 20
 };
 
-// 5. Object.entries() + forEach() + destructuring
-// Expected:
-// Minecraft: ₹2000
-// GTA: ₹1500
-// Forza: ₹3500
+const updatedUser = {
+    age: 25,
+    ...user
+};
 
-let something = Object.entries(games).forEach(([gameName, gamePrice]) => {
-    console.log(`${gameName}: ₹${gamePrice}`);
-});
-//bonus  
-const numbers = [10, 20, 30, 40];
-const [first,second,third,fourth] = numbers;
-console.log(second,third);
+console.log(updatedUser.age);
