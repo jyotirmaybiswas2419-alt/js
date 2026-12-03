@@ -1,49 +1,41 @@
-let game = {
-    name: "Minecraft",
-    price: 2000,
-    rating: 9,
-    installed: true
+
+const inventory = {
+    sword: 1500,
+    shield: 800,
+    potion: 150,
+    armor: 2500,
+    bow: 1200
 };
 
-// 1. for...in use karke sirf KEYS print karo
-// Expected:
-// name
-// price
-// rating
-// installed
+// 1. Saare item names ka array banao
+// Object.keys()
+console.log(Object.keys(inventory));
 
-for(let key in game){
-    console.log(key);
-};
+// 2. Saari prices ka array banao
+// Object.values()
+console.log(Object.values(inventory));
 
 
-// 2. for...in use karke sirf VALUES print karo
-// Expected:
-// Minecraft
-// 2000
-// 9
-// true
-for(let key in game){
-    console.log(game[key]);
-};
+// 3. Inventory ki total value nikalo
+// Object.values() + reduce()
+let values= Object.values(inventory);
+let totalValue = values.reduce((acc,num)=> acc+num);
 
-// 3. Key + value ek saath print karo
-// Expected:
-// name: Minecraft
-// price: 2000
-// rating: 9
-// installed: true
-
-for(let key in game){
-    console.log(`${key}: ${game[key]} `);
-};
+console.log(totalValue);
 
 
-// Isi object mein sirf number-type values ka total nikalo.
-let total= 0;
-for(let key in game){
-    if(typeof game[key] === "number"){
-        total+=game[key];
-    }
-};
-console.log(total);
+// 4. Sirf 1000 se zyada prices ka array banao
+// Object.values() + filter()
+let greaterThen1000 =  Object.values(inventory).filter(value => value > 1000 );
+console.log(greaterThen1000);
+
+// 5. Saare item names uppercase mein convert karo
+// Object.keys() + map()
+
+let names = Object.keys(inventory).map((name => name.toUpperCase()));
+console.log(names);
+
+// bonus
+Object.entries(inventory).forEach((item) => {
+    console.log(item);
+});
