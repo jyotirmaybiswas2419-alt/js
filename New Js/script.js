@@ -7,43 +7,49 @@ const products = [
     { id: 5, name: "Webcam", price: 2000, inStock: false }
 ];
 
-// 1. Sirf product names ka array banao
-const names = products.map((product)=> product.name);
-console.log(names);
-// 2. Sirf inStock products ka array banao
-const inStock = products.filter((product)=> product.inStock );
-console.log(inStock);
-// 3. Sirf 2000 se zyada price wale products select karo
-const prices = products.filter((product)=> product.price >2000 );
-console.log(prices);
-// 4. Saare products ki total price nikalo
-const total = products.reduce((acc,product)=> product.price +acc,0 );
-console.log(`Total Price : ${total}`);
+// 1. find() use karke id 3 wala product nikalo
+const thirdId = products.find((product)=> product.id == 3);
+console.log(thirdId);
+// 2. Pehla out-of-stock product find karo
+const outOfStock = products.find((product)=>product.inStock === false);
+console.log(outOfStock);
 
-// 5. Sirf inStock products ki total price nikalo
-const inStockTotal = products.filter((product)=>product.inStock)
-    .reduce((acc,product)=> product.price +acc,0 );
+// 3. Webcam ka index nikalo
+// findIndex()
+const Webcam = products.findIndex((product)=>product.name === "Webcam");
+console.log(Webcam);
 
-console.log(`Total Price of instock products : ${inStockTotal}`);
-// 6. Har product par 10% discount lagao
-// Naya array of objects return hona chahiye
-// Baaki properties same rehni chahiye
-// Original products array change nahi hona chahiye
 
-const discount = 10;
+// 4. Check karo kya koi product ₹10000 se expensive hai
+// some()
+const expensive = products.some((product)=>product.price > 10000);
+console.log(expensive);
 
-const newProducts = products.map((product) => ({
-    ...product,
-    price: product.price - (product.price * discount) / 100
-}));
 
-console.log(newProducts);
+// 5. Check karo kya saare products in stock hain
+// every()
+const everyItemInStock = products.every((product)=>product.inStock );
+console.log(everyItemInStock);
 
-// bonus
-const newDiscount = 20;
-const finalTotal = products
-    .filter((product)=>product.inStock)
-    .map((product)=>product.price - (product.price * newDiscount) / 100)
-    .reduce((acc,price)=>acc+price,0);
-console.log(finalTotal);
 
+// 6. Check karo kya saare products ki price 0 se zyada hai
+// every()
+const greaterThanZero = products.every((product)=>product.price > 0 );
+console.log(greaterThanZero);
+
+// 7. Check karo kya koi product out of stock hai
+// some()
+
+const outOfStockProduct = products.some((product)=>product.inStock !== "false");
+console.log(outOfStockProduct);
+
+
+
+
+function searchProduct(id) {
+    return products.find((search) => search.id === id) 
+        ?? "Product Not Found";
+}
+
+console.log(searchProduct(3));
+console.log(searchProduct(99));
