@@ -1,55 +1,51 @@
 
 const products = [
-    { id: 1, name: "Keyboard", price: 2500, inStock: true },
-    { id: 2, name: "Mouse", price: 1200, inStock: false },
-    { id: 3, name: "Monitor", price: 15000, inStock: true },
-    { id: 4, name: "Headphone", price: 3500, inStock: true },
-    { id: 5, name: "Webcam", price: 2000, inStock: false }
+    { id: 1, name: "Keyboard", price: 2500, rating: 4.2, inStock: true },
+    { id: 2, name: "Mouse", price: 1200, rating: 4.8, inStock: false },
+    { id: 3, name: "Monitor", price: 15000, rating: 4.5, inStock: true },
+    { id: 4, name: "Headphone", price: 3500, rating: 4.1, inStock: true },
+    { id: 5, name: "Webcam", price: 2000, rating: 3.8, inStock: false }
 ];
 
-// 1. find() use karke id 3 wala product nikalo
-const thirdId = products.find((product)=> product.id == 3);
-console.log(thirdId);
-// 2. Pehla out-of-stock product find karo
-const outOfStock = products.find((product)=>product.inStock === false);
-console.log(outOfStock);
+// 1. Products ko price Low to High sort karo
+const lowToHigh = products.toSorted((a,b)=> a.price - b.price);
+console.log(lowToHigh);
 
-// 3. Webcam ka index nikalo
-// findIndex()
-const Webcam = products.findIndex((product)=>product.name === "Webcam");
-console.log(Webcam);
+// 2. Products ko price High to Low sort karo
+const highToLow = products.toSorted((a,b)=> b.price - a.price);
+console.log(highToLow);
 
+// 3. Highest rating se lowest rating sort karo
+const highestRating = products.toSorted((a,b)=> b.rating - a.rating);
+console.log(highestRating);
 
-// 4. Check karo kya koi product ₹10000 se expensive hai
-// some()
-const expensive = products.some((product)=>product.price > 10000);
+// 4. Name ke according alphabetical order (A-Z)
+// mein sort karo
+const alphabetical = products.toSorted((a,b)=> a.name.localeCompare(b.name));
+console.log(alphabetical);
+
+// 5. Sirf in-stock products select karo
+// Aur unko price Low to High sort karo
+const inStock = products
+    .filter(product => product.inStock)
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+console.log(inStock);
+
+// 6. Sabse expensive product ka complete object nikalo
+const expensive = products.reduce((acc, product) => 
+    product.price > acc.price ? product : acc
+);
+
 console.log(expensive);
+// 7. Sabse cheap product ka complete object nikalo
+const cheap = products.reduce((acc, product) => 
+    product.price < acc.price ? product : acc
+);
 
+console.log(cheap);
 
-// 5. Check karo kya saare products in stock hain
-// every()
-const everyItemInStock = products.every((product)=>product.inStock );
-console.log(everyItemInStock);
+// 8. Original products array print karke verify karo
+// ki original array change nahi hua hai
+console.log(products);
 
-
-// 6. Check karo kya saare products ki price 0 se zyada hai
-// every()
-const greaterThanZero = products.every((product)=>product.price > 0 );
-console.log(greaterThanZero);
-
-// 7. Check karo kya koi product out of stock hai
-// some()
-
-const outOfStockProduct = products.some((product)=>product.inStock !== "false");
-console.log(outOfStockProduct);
-
-
-
-
-function searchProduct(id) {
-    return products.find((search) => search.id === id) 
-        ?? "Product Not Found";
-}
-
-console.log(searchProduct(3));
-console.log(searchProduct(99));
