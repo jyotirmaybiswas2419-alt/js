@@ -1,69 +1,75 @@
 
-function calculate(a, b, operation) {
-    return operation(a, b);
+function createCounter() {
+    let count = 0;
+    return function () {
+        count++;
+        return count;
+    }
 }
 
-// 1. add function banao
-function add(a, b) {
-    return a + b;
-};
-// 2. subtract function banao
-function subtract(a, b) {
-    return a - b;
-};
-// 3. multiply function banao
-function multiply(a, b) {
-    return a * b;
-};
-// 4. divide function banao
-// Division by zero handle karo
-function divide(a, b) {
-    if(b===0){
-        return"Not divisible"
+const counter = createCounter();
+
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3
+
+
+// Task 2 — Dynamic multiplier
+
+function createMultiplier(multiplier) {
+    return function (num) {
+        return num * multiplier;
+        // aur number * multiplier return kare
     }
-    return a / b;
-};
-
-console.log(calculate(20, 10, add));      // 30
-console.log(calculate(20, 10, subtract)); // 10
-console.log(calculate(20, 10, multiply)); // 200
-console.log(calculate(20, 10, divide));   // 2
-
-// 5. Separate function banaye bina arrow callback
-// use karke remainder nikalo
-function remainder(a, b) {
-    if(b===0){
-        return"Not divisible"
-    }
-    return a % b;
-};
-// Expected: 2
-// 20 % 3
-
-console.log(calculate(20, 3, remainder));   // 2
-
-
-
-
-function customMap(array, callback) {
-    // 1. Empty result array banao
-    const result = [];
-    // 2. for...of loop se array traverse karo
-    for (const number of array) {
-        const newValue = callback(number);
-        result.push(newValue);
-    }
-    return result;
-    
 }
 
-const numbers = [1, 2, 3, 4, 5];
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
 
-console.log(customMap(numbers, num => num * 2));
-// [2, 4, 6, 8, 10]
+console.log(double(10)); // 20
+console.log(double(5));  // 10
+console.log(triple(10)); // 30
+console.log(triple(5));  // 15
 
-console.log(customMap(numbers, num => num * num));
-// [1, 4, 9, 16, 25]
 
-console.log(customMap(numbers, num => num + 10));
-// [11, 12, 13, 14, 15]
+// bonus
+
+function createBankAccount(initialBalance) {
+    let balance = initialBalance;
+
+    return {
+        deposit(amount) {
+            if (!Number.isFinite(amount) || amount <= 0) {
+                return "Invalid Amount";
+            }
+            return balance += amount;
+        },
+
+        withdraw(amount) {
+            if (!Number.isFinite(amount) || amount <= 0) {
+                return "Invalid Amount";
+            }
+            if (amount > balance) {
+                return "Insufficient Balance";
+            }
+
+            return balance -= amount
+        },
+
+        getBalance() {
+            return balance;
+        }
+    };
+}
+
+const account = createBankAccount(1000);
+
+account.deposit(500);
+console.log(account.getBalance()); // 1500
+
+account.withdraw(300);
+console.log(account.getBalance()); // 1200
+
+account.withdraw(2000); // Insufficient Balance
+
+console.log(account.balance); // undefined
