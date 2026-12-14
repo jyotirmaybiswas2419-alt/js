@@ -1,53 +1,69 @@
 
-const player = {
-    username: "GandaGhora",
-    level: 25,
-    stats: {
-        health: 100,
-        damage: 50
-    },
-    weapons: ["Sword", "Bow"]
+function calculate(a, b, operation) {
+    return operation(a, b);
+}
+
+// 1. add function banao
+function add(a, b) {
+    return a + b;
+};
+// 2. subtract function banao
+function subtract(a, b) {
+    return a - b;
+};
+// 3. multiply function banao
+function multiply(a, b) {
+    return a * b;
+};
+// 4. divide function banao
+// Division by zero handle karo
+function divide(a, b) {
+    if(b===0){
+        return"Not divisible"
+    }
+    return a / b;
 };
 
-// 1. Reference copy banao
-// Variable: referencePlayer
-const referencePlayer = player;
-// 2. Spread operator se shallow copy banao
-// Variable: shallowPlayer
-const shallowPlayer = { ...player };
+console.log(calculate(20, 10, add));      // 30
+console.log(calculate(20, 10, subtract)); // 10
+console.log(calculate(20, 10, multiply)); // 200
+console.log(calculate(20, 10, divide));   // 2
+
+// 5. Separate function banaye bina arrow callback
+// use karke remainder nikalo
+function remainder(a, b) {
+    if(b===0){
+        return"Not divisible"
+    }
+    return a % b;
+};
+// Expected: 2
+// 20 % 3
+
+console.log(calculate(20, 3, remainder));   // 2
 
 
-// 3. structuredClone() se deep copy banao
-// Variable: deepPlayer
-const deepPlayer = structuredClone(player);
 
 
-// 4. shallowPlayer ka level 30 karo
-// Original level change nahi hona chahiye
-shallowPlayer.level = 30;
+function customMap(array, callback) {
+    // 1. Empty result array banao
+    const result = [];
+    // 2. for...of loop se array traverse karo
+    for (const number of array) {
+        const newValue = callback(number);
+        result.push(newValue);
+    }
+    return result;
+    
+}
 
-// 5. shallowPlayer.stats.health ko 80 karo
-// Original player ki health check karo
-shallowPlayer.stats.health = 80;
+const numbers = [1, 2, 3, 4, 5];
 
-// 6. deepPlayer.stats.damage ko 200 karo
-// Original player ka damage check karo
-deepPlayer.stats.damage = 200;
+console.log(customMap(numbers, num => num * 2));
+// [2, 4, 6, 8, 10]
 
-// 7. deepPlayer.weapons mein "Axe" add karo
-// Original weapons array unchanged hona chahiye
+console.log(customMap(numbers, num => num * num));
+// [1, 4, 9, 16, 25]
 
-deepPlayer.weapons = [...deepPlayer.weapons, "Axe"]
-// 8. Saare objects print karo
-console.log(player);
-console.log(referencePlayer);
-console.log(shallowPlayer);
-console.log(deepPlayer);
-
-
-const a = { score: 100 };
-const b = { score: 100 };
-const c = a;
-
-console.log(a === b);//false kuki ye do alag alag variable me object store he to score comapre nahi ho rha ahe
-console.log(a === c);//
+console.log(customMap(numbers, num => num + 10));
+// [11, 12, 13, 14, 15]
