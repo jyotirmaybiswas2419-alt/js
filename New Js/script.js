@@ -1,78 +1,53 @@
 
-const user = {
-    id: 1,
-    name: "Jyotirmay Biswas",
-    profile: {
-        age: 20,
-        address: {
-            city: "Delhi"
-        },
-        social: {
-            github: "GandaGhora"
-        }
+const player = {
+    username: "GandaGhora",
+    level: 25,
+    stats: {
+        health: 100,
+        damage: 50
     },
-    coins: 0,
-    isPremium: false,
-    skills: ["HTML", "CSS", "JavaScript"]
+    weapons: ["Sword", "Bow"]
 };
 
-// 1. Safely city access karo
-// Expected: Delhi
-console.log(user.profile.address?.city);
-
-// 2. Safely country access karo
-// Default: "India"
-console.log(user.profile?.country??"India");
-
-// 3. Safely github username access karo
-// Default: "Not Connected"
-console.log(user.profile?.social.github?.username??"Not Connected");
+// 1. Reference copy banao
+// Variable: referencePlayer
+const referencePlayer = player;
+// 2. Spread operator se shallow copy banao
+// Variable: shallowPlayer
+const shallowPlayer = { ...player };
 
 
-// 4. Safely LinkedIn access karo
-// Default: "Not Connected"
-console.log(user.profile?.social?.linkedIn??"Not Connected");
+// 3. structuredClone() se deep copy banao
+// Variable: deepPlayer
+const deepPlayer = structuredClone(player);
 
 
-// 5. Coins access karo
-// Default: 100
-// Valid 0 preserve hona chahiye
+// 4. shallowPlayer ka level 30 karo
+// Original level change nahi hona chahiye
+shallowPlayer.level = 30;
 
-console.log(user.coins??100);
-// 6. isPremium access karo
-// Default: true
-// Valid false preserve hona chahiye
-console.log(user.isPremium??true);
+// 5. shallowPlayer.stats.health ko 80 karo
+// Original player ki health check karo
+shallowPlayer.stats.health = 80;
+
+// 6. deepPlayer.stats.damage ko 200 karo
+// Original player ka damage check karo
+deepPlayer.stats.damage = 200;
+
+// 7. deepPlayer.weapons mein "Axe" add karo
+// Original weapons array unchanged hona chahiye
+
+deepPlayer.weapons = [...deepPlayer.weapons, "Axe"]
+// 8. Saare objects print karo
+console.log(player);
+console.log(referencePlayer);
+console.log(shallowPlayer);
+console.log(deepPlayer);
 
 
-// 7. Third skill safely access karo
-// Expected: JavaScript
-console.log(user.skills?.[2]);
+const a = { score: 100 };
+const b = { score: 100 };
+const c = a;
 
-
-// 8. Safely user.settings.theme access karo
-// Default: "Light"
-console.log(user.user?.settings?.theme??"light")
-
-
-const users = [
-    { id: 1, name: "Jyotirmay", address: { city: "Delhi" } },
-    { id: 2, name: "Aman" },
-    { id: 3, name: "Rohit", address: { city: "Mumbai" } }
-];
-
-function getUserCity(id) {
-    const user = users.find(user => user.id === id);
-
-    return user?.address?.city ?? "Unknown";
-
-    // find() + optional chaining + nullish coalescing
-    // User ki city return karo
-    // City ya user missing ho toh "Unknown" return karo
-}
-
-console.log(getUserCity(1));  // Delhi
-console.log(getUserCity(2));  // Unknown
-console.log(getUserCity(3));  // Mumbai
-console.log(getUserCity(99)); // Unknown
-
+console.log(a === b);//false kuki ye do alag alag variable me object store he to score comapre nahi ho rha ahe
+console.log(a === c);//
