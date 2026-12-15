@@ -1,75 +1,49 @@
 
-function createCounter() {
-    let count = 0;
-    return function () {
-        count++;
-        return count;
-    }
+// Task 1 — Countdown
+
+function countdown(n) {
+    if (n === 0) return 0;
+    console.log(n)
+    return countdown(n - 1);
 }
 
-const counter = createCounter();
-
-console.log(counter()); // 1
-console.log(counter()); // 2
-console.log(counter()); // 3
+countdown(5);
+// 5 4 3 2 1
 
 
-// Task 2 — Dynamic multiplier
+// Task 2 — Sum of natural numbers
 
-function createMultiplier(multiplier) {
-    return function (num) {
-        return num * multiplier;
-        // aur number * multiplier return kare
-    }
+function sum(n) {
+    if (n === 0) return 0;
+    return n + sum(n - 1);
 }
 
-const double = createMultiplier(2);
-const triple = createMultiplier(3);
+console.log(sum(5));  // 15
+console.log(sum(10)); // 55
+console.log(sum(0));  // 0
 
-console.log(double(10)); // 20
-console.log(double(5));  // 10
-console.log(triple(10)); // 30
-console.log(triple(5));  // 15
 
+// Task 3 — Power calculator
+
+function power(base, exponent) {
+    // Recursion se power calculate karo
+    if (exponent === 0) return 1;
+    return base * power(base,exponent - 1);
+}
+
+console.log(power(2, 3));  // 8
+console.log(power(5, 2));  // 25
+console.log(power(10, 0)); // 1
 
 // bonus
+function test(n) {
+    if (n === 0) return;
 
-function createBankAccount(initialBalance) {
-    let balance = initialBalance;
+    console.log("Before:", n);
 
-    return {
-        deposit(amount) {
-            if (!Number.isFinite(amount) || amount <= 0) {
-                return "Invalid Amount";
-            }
-            return balance += amount;
-        },
+    test(n - 1);
 
-        withdraw(amount) {
-            if (!Number.isFinite(amount) || amount <= 0) {
-                return "Invalid Amount";
-            }
-            if (amount > balance) {
-                return "Insufficient Balance";
-            }
-
-            return balance -= amount
-        },
-
-        getBalance() {
-            return balance;
-        }
-    };
+    console.log("After:", n);
 }
 
-const account = createBankAccount(1000);
-
-account.deposit(500);
-console.log(account.getBalance()); // 1500
-
-account.withdraw(300);
-console.log(account.getBalance()); // 1200
-
-account.withdraw(2000); // Insufficient Balance
-
-console.log(account.balance); // undefined
+test(3);
