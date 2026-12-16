@@ -36,6 +36,6 @@ box.classList.add("active");
 console.log(box.classList.contains("active")); // true
 
 const count = 1;
-paragraphs.forEach((text)=>{
-
+paragraphs.forEach((text,index)=>{
+    text.textContent = `text ${index+1} - updated`
 });
