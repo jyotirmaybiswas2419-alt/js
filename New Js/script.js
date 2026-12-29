@@ -1,41 +1,48 @@
+// Task 1:
+// getElementById() se name select aur print karo.
+const name = document.getElementById("name");
+// Task 2:
+// querySelector() se role select aur print karo.
+const role = document.querySelector("#role");
 
-// 1. getElementById() se heading select karo
-const heading = document.getElementById("heading");
+// Task 3:
+// getElementsByClassName() se saare skills select karo.
+const skills = document.getElementsByClassName("skill");
 
-// 2. Heading ka text change karo:
-// "Hello Jyotirmay Biswas"
-heading.textContent="Hello Jyotirmay Biswas";
+// Task 4:
+// Total skills ki length print karo.
+console.log(skills.length);
 
-// 3. Heading ka color purple karo
-heading.style.color = "purple";
+// Task 5:
+// Indexing se JavaScript wala paragraph print karo.
+console.log(skills[2]);
+// Task 6:
+// getElementsByTagName() se saare buttons select karo.
+const btn =document.getElementsByTagName("button");
+// Task 7:
+// querySelector() se first skill select aur print karo.
+const firstSkill =document.querySelector(".skill");
+console.log(firstSkill);
+// Task 8:
+// querySelectorAll() se saare skills select karo.
+const allSkills =document.querySelectorAll(".skill");
 
-// 4. querySelectorAll() se saare paragraphs select karo
-const paragraphs = document.querySelectorAll("p")
+// Task 9:
+// forEach() se saare skill elements individually print karo.
+allSkills.forEach((skill,id)=>{
+    console.log(id,skill)
+})
+// Task 10:
+// Ek non-existing ID select karke result print karo.
+const nonExisting = document.getElementById("XYZ");
+console.log(nonExisting);
+// BONUS 1:
+// Last skill ko bina hardcoded index ke select karo.
+console.log(skills[skills.length-1])
+// BONUS 2:
+// forEach() se saare buttons index ke saath print karo.
+const btns =document.querySelectorAll("button");
 
-// 5. forEach() use karke saare paragraphs ka
-// font size 20px karo
-paragraphs.forEach((paragraph) => {
-    paragraph.style.fontSize = "20px";
-    paragraph.textContent = paragraph.textContent.toUpperCase();
-});
-
-// 6. Har paragraph ka text uppercase mein convert karo
-// Hint: textContent + toUpperCase()
-// textContent ka ka requirement nahi he
-
-// 7. querySelector() se button select karo
-// Button text "Start Learning" karo
-const button = document.querySelector("button");
-button.innerHTML = "Start Learning";
-
-// 8. Box select karo aur "active" class add karo
-const box = document.querySelector("#box");
-box.classList.add("active");
-
-// 9. Check karo box mein active class hai ya nahi
-console.log(box.classList.contains("active")); // true
-
-const count = 1;
-paragraphs.forEach((text,index)=>{
-    text.textContent = `text ${index+1} - updated`
-});
+btns.forEach((btn,id)=>{
+    console.log(id,btn)
+})
